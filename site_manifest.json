@@ -1,0 +1,12 @@
+﻿{
+    "package_id":  "V56PublicInspectionGitHubPagesSite",
+    "package_type":  "static_github_pages_site",
+    "site_relative_path":  "asset_production/17_public_site/s140_inspection_demo",
+    "index_relative_path":  "asset_production/17_public_site/s140_inspection_demo/index.html",
+    "gif_relative_path":  "asset_production/17_public_site/s140_inspection_demo/assets/s140_inspection_flythrough.gif",
+    "media_result_relative_path":  "asset_production/14_ue5_simulation/live_scene/V56PublicInspectionDemoMedia/v56_public_inspection_demo_media_result.json",
+    "license_manifest_relative_path":  "asset_production/17_public_site/s140_inspection_demo/assets/asset_license_manifest.json",
+    "gif_frame_count":  8,
+    "detail_image_count":  6,
+    "intended_deployment":  "GitHub Pages"
+}

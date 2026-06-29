@@ -1,0 +1,56 @@
+﻿{
+    "downloaded_at":  "2026-06-29T10:57:43",
+    "assets":  [
+                   {
+                       "id":  "poly_drone_silly_fear",
+                       "local_file":  "poly_drone_silly_fear_ccby.glb",
+                       "license":  "Creative Commons Attribution 3.0",
+                       "title":  "Drone",
+                       "license_url":  "https://creativecommons.org/licenses/by/3.0/",
+                       "source":  "https://poly.pizza/m/3Ae_y67lzvd",
+                       "author":  "Silly Fear",
+                       "role":  "uav"
+                   },
+                   {
+                       "id":  "poly_mech_quaternius",
+                       "local_file":  "poly_mech_quaternius_cc0.glb",
+                       "license":  "Public Domain CC0",
+                       "title":  "Mech",
+                       "license_url":  "https://creativecommons.org/publicdomain/zero/1.0/",
+                       "source":  "https://poly.pizza/m/o3Ps8z8ByP",
+                       "author":  "Quaternius",
+                       "role":  "inspection_robot"
+                   },
+                   {
+                       "id":  "poly_rolie_robot_scaranto",
+                       "local_file":  "poly_rolie_robot_scaranto_cc0.glb",
+                       "license":  "Public Domain CC0",
+                       "title":  "Rolie the robot",
+                       "license_url":  "https://creativecommons.org/publicdomain/zero/1.0/",
+                       "source":  "https://poly.pizza/m/T3oNJKKj6A",
+                       "author":  "scaranto",
+                       "role":  "inspection_robot"
+                   },
+                   {
+                       "id":  "poly_space_rover_google",
+                       "local_file":  "poly_space_rover_google_ccby.glb",
+                       "license":  "Creative Commons Attribution 3.0",
+                       "title":  "Space rover",
+                       "license_url":  "https://creativecommons.org/licenses/by/3.0/",
+                       "source":  "https://poly.pizza/m/dhLVA8z7cGo",
+                       "author":  "Poly by Google",
+                       "role":  "ugv"
+                   },
+                   {
+                       "id":  "kenney_car_kit",
+                       "local_file":  "kenney_car-kit_cc0.zip",
+                       "license":  "Public Domain CC0",
+                       "title":  "Car Kit",
+                       "license_url":  "https://creativecommons.org/publicdomain/zero/1.0/",
+                       "source":  "https://kenney.nl/assets/car-kit",
+                       "author":  "Kenney",
+                       "role":  "ugv_base"
+                   }
+               ],
+    "package_id":  "V56PublicInspectionDemoModels"
+}

@@ -1,0 +1,71 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S140 Western Power Inspection Demo</title>
+  <style>
+    :root { color-scheme: light; --ink: #18242d; --muted: #5f6c75; --line: #d9e0e3; --sand: #f3ecd8; --blue: #1f6f9e; --green: #4c7b54; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: #f8f6ef; }
+    header { padding: 36px 5vw 24px; background: linear-gradient(180deg, #dfeef4, #f8f6ef); border-bottom: 1px solid var(--line); }
+    .eyebrow { color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    h1 { margin: 10px 0 10px; font-size: clamp(30px, 4vw, 54px); line-height: 1.05; letter-spacing: 0; }
+    p { line-height: 1.62; color: var(--muted); }
+    main { width: min(1180px, 92vw); margin: 0 auto; padding: 28px 0 54px; }
+    .hero { display: grid; gap: 20px; }
+    .hero img { width: 100%; border: 1px solid var(--line); background: #dde3e1; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0 34px; }
+    .metric { padding: 14px 16px; border: 1px solid var(--line); background: white; }
+    .metric strong { display: block; font-size: 26px; color: var(--blue); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .shot { border: 1px solid var(--line); background: white; padding: 12px; }
+    .shot img { width: 100%; display: block; background: #dde3e1; }
+    .shot h3 { margin: 12px 0 4px; font-size: 17px; letter-spacing: 0.02em; }
+    .license { margin-top: 30px; padding: 18px; border: 1px solid var(--line); background: #fff; }
+    .license ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); line-height: 1.55; }
+    a { color: #0d6596; }
+    footer { padding: 20px 5vw 34px; color: var(--muted); border-top: 1px solid var(--line); }
+    @media (max-width: 760px) { .metrics, .grid { grid-template-columns: 1fr; } header { padding-top: 26px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">GitHub Pages public preview</div>
+    <h1>S140 Western Power Inspection Demo</h1>
+    <p>Public web preview for the V56 S140 scene. The scene combines the road corridor, detailed transmission towers, wind power, solar power, UAV, UGV, and robot inspection actors. The flythrough GIF is about five seconds and the detail panels show Powerline, Solar, Wind, tower, and robot patrol views.</p>
+  </header>
+  <main>
+    <section class="hero">
+      <img src="assets/s140_inspection_flythrough.gif" alt="S140 inspection flythrough GIF">
+      <p>The GIF is built from Unreal Engine screenshots rendered in the active V56 S140 map. It is intended as a fast public preview, not as the final cinematic render.</p>
+    </section>
+    <section class="metrics">
+      <div class="metric"><strong>5</strong>UAV actors</div>
+      <div class="metric"><strong>4</strong>UGV actors</div>
+      <div class="metric"><strong>4</strong>Robot actors</div>
+      <div class="metric"><strong>14</strong>Rendered media</div>
+    </section>
+    <section class="grid">
+      <article class="shot"><img src="assets/overview.png" alt="OVERVIEW"><h3>OVERVIEW</h3><p>Rendered from the V56 S140 public inspection demo scene.</p></article>
+      <article class="shot"><img src="assets/tower_detail.png" alt="TOWER DETAIL"><h3>TOWER DETAIL</h3><p>Rendered from the V56 S140 public inspection demo scene.</p></article>
+      <article class="shot"><img src="assets/wire_inspection.png" alt="WIRE INSPECTION"><h3>WIRE INSPECTION</h3><p>Rendered from the V56 S140 public inspection demo scene.</p></article>
+      <article class="shot"><img src="assets/solar_power.png" alt="SOLAR POWER"><h3>SOLAR POWER</h3><p>Rendered from the V56 S140 public inspection demo scene.</p></article>
+      <article class="shot"><img src="assets/wind_power.png" alt="WIND POWER"><h3>WIND POWER</h3><p>Rendered from the V56 S140 public inspection demo scene.</p></article>
+      <article class="shot"><img src="assets/robot_ugv_patrol.png" alt="ROBOT UGV PATROL"><h3>ROBOT UGV PATROL</h3><p>Rendered from the V56 S140 public inspection demo scene.</p></article>
+    </section>
+    <section class="license">
+      <h2>Downloaded model attribution</h2>
+      <p>The scene uses downloaded public web assets with CC0 or Creative Commons Attribution licenses. The original license manifest is included at <a href="assets/asset_license_manifest.json">assets/asset_license_manifest.json</a>.</p>
+      <ul>
+        <li><strong>Drone</strong> by Silly Fear. <a href="https://poly.pizza/m/3Ae_y67lzvd">Source</a>. License: <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a>.</li>
+        <li><strong>Mech</strong> by Quaternius. <a href="https://poly.pizza/m/o3Ps8z8ByP">Source</a>. License: <a href="https://creativecommons.org/publicdomain/zero/1.0/">Public Domain CC0</a>.</li>
+        <li><strong>Rolie the robot</strong> by scaranto. <a href="https://poly.pizza/m/T3oNJKKj6A">Source</a>. License: <a href="https://creativecommons.org/publicdomain/zero/1.0/">Public Domain CC0</a>.</li>
+        <li><strong>Space rover</strong> by Poly by Google. <a href="https://poly.pizza/m/dhLVA8z7cGo">Source</a>. License: <a href="https://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a>.</li>
+        <li><strong>Car Kit</strong> by Kenney. <a href="https://kenney.nl/assets/car-kit">Source</a>. License: <a href="https://creativecommons.org/publicdomain/zero/1.0/">Public Domain CC0</a>.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>Generated from project1 IRLiveS140 V56PublicInspectionDemoMedia for GitHub Pages deployment.</footer>
+</body>
+</html>
