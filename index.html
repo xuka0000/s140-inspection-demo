@@ -13,8 +13,13 @@
     h1 { margin: 10px 0 10px; font-size: clamp(30px, 4vw, 54px); line-height: 1.05; letter-spacing: 0; }
     p { line-height: 1.62; color: var(--muted); }
     main { width: min(1180px, 92vw); margin: 0 auto; padding: 28px 0 54px; }
-    .hero { display: grid; gap: 20px; }
-    .hero img { width: 100%; border: 1px solid var(--line); background: #dde3e1; }
+    .hero { display: grid; gap: 16px; }
+    .carousel { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: #dde3e1; }
+    .carousel-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1400ms ease; }
+    .carousel-frame.active { opacity: 1; }
+    .carousel-dots { display: flex; justify-content: center; gap: 9px; min-height: 18px; }
+    .carousel-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #52738a; background: #ffffff; cursor: pointer; padding: 0; }
+    .carousel-dot.active { background: var(--blue); border-color: var(--blue); transform: scale(1.18); }
     .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 20px 0 34px; }
     .metric { padding: 14px 16px; border: 1px solid var(--line); background: white; }
     .metric strong { display: block; font-size: 26px; color: var(--blue); }
@@ -33,12 +38,31 @@
   <header>
     <div class="eyebrow">GitHub Pages public preview</div>
     <h1>S140 Western Power Inspection Demo</h1>
-    <p>Public web preview for the V56 S140 scene. The scene combines the road corridor, detailed transmission towers, wind power, solar power, UAV, UGV, and robot inspection actors. The flythrough GIF is about five seconds and the detail panels show Powerline, Solar, Wind, tower, and robot patrol views.</p>
+    <p>Public web preview for the V56 S140 scene. The scene combines the road corridor, detailed transmission towers, wind power, solar power, UAV, UGV, and robot inspection actors. The main sequence now uses slow image transitions, and the detail panels show Powerline, Solar, Wind, tower, and robot patrol views.</p>
   </header>
   <main>
     <section class="hero">
-      <img src="assets/s140_inspection_flythrough.gif" alt="S140 inspection flythrough GIF">
-      <p>The GIF is built from Unreal Engine screenshots rendered in the active V56 S140 map. It is intended as a fast public preview, not as the final cinematic render.</p>
+      <div class="carousel" aria-label="S140 inspection scene carousel">
+        <img class="carousel-frame active" src="assets/s140_inspection_flythrough_00.png" alt="S140 inspection flythrough frame 1" data-slide-index="0">
+        <img class="carousel-frame" src="assets/s140_inspection_flythrough_01.png" alt="S140 inspection flythrough frame 2" data-slide-index="1">
+        <img class="carousel-frame" src="assets/s140_inspection_flythrough_02.png" alt="S140 inspection flythrough frame 3" data-slide-index="2">
+        <img class="carousel-frame" src="assets/s140_inspection_flythrough_03.png" alt="S140 inspection flythrough frame 4" data-slide-index="3">
+        <img class="carousel-frame" src="assets/s140_inspection_flythrough_04.png" alt="S140 inspection flythrough frame 5" data-slide-index="4">
+        <img class="carousel-frame" src="assets/s140_inspection_flythrough_05.png" alt="S140 inspection flythrough frame 6" data-slide-index="5">
+        <img class="carousel-frame" src="assets/s140_inspection_flythrough_06.png" alt="S140 inspection flythrough frame 7" data-slide-index="6">
+        <img class="carousel-frame" src="assets/s140_inspection_flythrough_07.png" alt="S140 inspection flythrough frame 8" data-slide-index="7">
+      </div>
+      <div class="carousel-dots" aria-label="Choose inspection scene view">
+        <button class="carousel-dot active" type="button" aria-label="Show inspection view 1" aria-current="true" data-slide-index="0"></button>
+        <button class="carousel-dot" type="button" aria-label="Show inspection view 2" aria-current="false" data-slide-index="1"></button>
+        <button class="carousel-dot" type="button" aria-label="Show inspection view 3" aria-current="false" data-slide-index="2"></button>
+        <button class="carousel-dot" type="button" aria-label="Show inspection view 4" aria-current="false" data-slide-index="3"></button>
+        <button class="carousel-dot" type="button" aria-label="Show inspection view 5" aria-current="false" data-slide-index="4"></button>
+        <button class="carousel-dot" type="button" aria-label="Show inspection view 6" aria-current="false" data-slide-index="5"></button>
+        <button class="carousel-dot" type="button" aria-label="Show inspection view 7" aria-current="false" data-slide-index="6"></button>
+        <button class="carousel-dot" type="button" aria-label="Show inspection view 8" aria-current="false" data-slide-index="7"></button>
+      </div>
+      <p>Eight Unreal Engine views present the inspection route with slow transitions. The original five-second GIF remains in the assets folder as a fallback media artifact.</p>
     </section>
     <section class="metrics">
       <div class="metric"><strong>5</strong>UAV actors</div>
@@ -67,5 +91,40 @@
     </section>
   </main>
   <footer>Generated from project1 IRLiveS140 V56PublicInspectionDemoMedia for GitHub Pages deployment.</footer>
+  <script>
+    const frames = Array.from(document.querySelectorAll('.carousel-frame'));
+    const dots = Array.from(document.querySelectorAll('.carousel-dot'));
+    let activeSlide = 0;
+    let slideTimer = null;
+
+    function setActiveSlide(index, userSelected = false) {
+      activeSlide = (index + frames.length) % frames.length;
+      frames.forEach((frame, frameIndex) => frame.classList.toggle('active', frameIndex === activeSlide));
+      dots.forEach((dot, dotIndex) => {
+        const selected = dotIndex === activeSlide;
+        dot.classList.toggle('active', selected);
+        dot.setAttribute('aria-current', selected ? 'true' : 'false');
+      });
+      if (userSelected) {
+        restartCarousel();
+      }
+    }
+
+    function nextSlide() {
+      setActiveSlide(activeSlide + 1);
+    }
+
+    function restartCarousel() {
+      if (slideTimer) {
+        window.clearInterval(slideTimer);
+      }
+      slideTimer = window.setInterval(nextSlide, 4500);
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => setActiveSlide(Number(dot.dataset.slideIndex), true));
+    });
+    restartCarousel();
+  </script>
 </body>
 </html>
